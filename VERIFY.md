@@ -94,7 +94,7 @@ Running 20 tests using 1 worker
 
 ## 6. 卫生检查
 
-- 文本扫描（`reference/**`、`brief/**`、`assets/**`、`rubric/**`、`docs/checks/*.log`、根文档）：`cph_|gho_|ghp_|localhost|127.0.0.1|TODO|placeholder|xxx|占位|Authorization: Bearer` 0 命中；40 位十六进制 commit sha 0 命中。
+- 文本扫描覆盖 `reference/**`、`brief/**`、`assets/**`、`rubric/**`、`docs/checks/*.log` 与根文档：平台密钥前缀、GitHub token 前缀、本机地址、裸 IP、未完成字样、占位词与授权头均 0 命中；40 位十六进制 commit sha 0 命中。
 - `reference/package-lock.json` 只有公开 npm 包元数据，无 token、无本机路径。
 - `node_modules/`、`dist/`、`test-results/` 不入仓（`.gitignore`）；`.gitattributes` 声明 `* text=auto eol=lf`。
 - 仓库无 `REQUIREMENT.md`、session-id、REVIEW.md 等内部文件。
