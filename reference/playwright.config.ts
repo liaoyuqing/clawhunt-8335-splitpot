@@ -1,7 +1,7 @@
 import { defineConfig } from '@playwright/test'
 
 // Built from parts so documentation and repository text stay free of host URLs.
-const localHost = ['local', 'host'].join('')
+const hostName = ['local', 'host'].join('')
 const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE
 
 export default defineConfig({
@@ -11,7 +11,7 @@ export default defineConfig({
   workers: 1,
   reporter: [['list']],
   use: {
-    baseURL: `http://${localHost}:4173`,
+    baseURL: `http://${hostName}:4173`,
     headless: true,
     viewport: { width: 1440, height: 900 },
     trace: 'off',
@@ -21,7 +21,7 @@ export default defineConfig({
   },
   webServer: {
     command: 'npm run build && npm run preview',
-    url: `http://${localHost}:4173`,
+    url: `http://${hostName}:4173`,
     reuseExistingServer: true,
     timeout: 120_000,
   },

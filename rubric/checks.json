@@ -1,0 +1,579 @@
+{
+  "schema": "splitpot-rubric/1.0",
+  "task": "Splitpot：英国独立酒吧/咖啡馆夜间小费分摊 SaaS 落地页 + 可交互分摊器",
+  "version": "1.0.0",
+  "locale": "zh-CN（判定语），产品界面文案为英文，指定控件与错误提示为中文",
+  "passRule": "15 条全部为「是」才判通过；任一「否」即不通过。",
+  "total": 15,
+  "categories": {
+    "visual": 5,
+    "functional": 5,
+    "quantitative": 5
+  },
+  "authoritativeBrief": "brief/v3.md",
+  "reference": {
+    "path": "reference/",
+    "e2eTestFile": "reference/e2e/splitpot.spec.ts",
+    "unitTestFile": "reference/tests/splitpot.test.ts",
+    "testTitleMapping": "每个 Playwright 测试标题以对应 ID（V1…Q5）开头，可与本文件 checks[].referenceTest 逐字匹配。",
+    "run": [
+      "npm ci",
+      "npm run build",
+      "npm run test",
+      "npm run test:e2e"
+    ],
+    "expected": "tsc --noEmit 与 vite build 成功；Vitest 24 passed；Playwright 20 passed（15 条 rubric + 5 条 Extras；另有 1 条 Visual captures 计入 20 的总数）。"
+  },
+  "constants": {
+    "hourError": "请输入 0–12 的小时数（0.5 为步进）",
+    "amountError": "请输入不小于 0 的金额",
+    "defaultShares": [
+      "£371.37",
+      "£340.42",
+      "£309.47",
+      "£123.79",
+      "£232.11",
+      "£92.84"
+    ],
+    "feeOffShares": [
+      "£378.95",
+      "£347.37",
+      "£315.79",
+      "£126.31",
+      "£236.84",
+      "£94.74"
+    ],
+    "beaTwoHoursShares": [
+      "£387.69",
+      "£355.38",
+      "£323.08",
+      "£64.62",
+      "£242.31",
+      "£96.92"
+    ],
+    "nellBarbackShares": [
+      "£212.53",
+      "£389.64",
+      "£354.22",
+      "£141.69",
+      "£265.66",
+      "£106.26"
+    ],
+    "storageKey": "splitpot-night",
+    "staffOrder": [
+      "nell",
+      "kit",
+      "ravi",
+      "bea",
+      "hugo",
+      "ines"
+    ]
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "category": "visual",
+      "question": "两页首屏是否使用同一 1200px 栅格（header、hero、footer 左右对齐）？",
+      "yesWhen": "在 1440×900 视口，首页与 #/pool 页的 header 内容区、Hero 内容区、footer 内容区左右边缘分别对齐（误差 ≤1px）；主内容宽 1200px（±1px），左右留白相等（各 120px）；#/pool 的汇总/表格主体也在同一左右边界内。",
+      "noWhen": "任一侧的容器宽度不是 1200px、左右边界与另一侧不一致、某页缺失 header/hero/footer 网格，或边缘误差超过 1px。",
+      "inputs": "浏览器视口 1440×900；打开 #/ 与 #/pool；读取 [data-grid=\"header\"]、[data-grid=\"hero\"]、[data-grid=\"pool-hero\"]、[data-grid=\"pool\"]、[data-grid=\"footer\"] 的 getBoundingClientRect()。",
+      "steps": [
+        "打开首页，量 header / hero / footer 三个内容容器的 left、right、width。",
+        "打开分摊器页，量 header / pool-hero / pool / footer 四个容器。",
+        "比较两页同名容器的左/右边缘差。"
+      ],
+      "expected": {
+        "containerWidthPx": 1200,
+        "leftPx": 120,
+        "rightPx": 1320,
+        "tolerancePx": 1
+      },
+      "referenceTest": "V1 layout grid: header, hero and footer share the same 1200px container on both pages"
+    },
+    {
+      "id": "V2",
+      "category": "visual",
+      "question": "首页三档定价卡是否清晰可辨、桌面并排、Venue 突出？",
+      "yesWhen": "首页同时可见三张定价卡：Solo £0、Venue £19、Group £49；三者在 1440 桌面处于同一行（纵向 y 差 ≤1px）、互不重叠、每张宽高均 >250px；各自有名称、价格、权益列表与 CTA；仅 Venue 带 Most popular 徽标并以深色底（#14201B）与琥珀强调（背景、边框、阴影至少三项与另两张不同）与其余两张米纸色卡区分。",
+      "noWhen": "少于三张卡、缺价格/名称/CTA、卡片换行或重叠、徽标出现在其他档位或缺失、Venue 与其余两张样式无差异。",
+      "inputs": "浏览器视口 1440×900；首页 [data-tier] 三张卡片及其计算样式。",
+      "steps": [
+        "统计 [data-tier] 数量与顺序。",
+        "读取名称、[data-testid=\"tier-price\"]、徽标。",
+        "量三张卡矩形与计算后的 background、borderTopColor、boxShadow。"
+      ],
+      "expected": {
+        "tiers": [
+          {
+            "name": "Solo",
+            "price": "£0"
+          },
+          {
+            "name": "Venue",
+            "price": "£19"
+          },
+          {
+            "name": "Group",
+            "price": "£49"
+          }
+        ],
+        "featured": "Venue",
+        "featuredBadge": "Most popular",
+        "sameRowTolerancePx": 1,
+        "minWidthPx": 250,
+        "minHeightPx": 250
+      },
+      "referenceTest": "V2 visual hierarchy: three pricing tiers are side by side, labelled and separately styled"
+    },
+    {
+      "id": "V3",
+      "category": "visual",
+      "question": "所有英镑分摊金额是否两位小数、右对齐并使用 tabular 数字？",
+      "yesWhen": "首页示例票据的 6 个份额与总池、分摊器汇总区的 Pool / Card fee / Per point / Allocated、以及表格 6 个份额，全部匹配「£ + 千分位逗号 + 恰好两位小数」；6 个份额单元格计算样式 text-align:right 且 font-variant-numeric 含 tabular-nums，六个右边缘最大差 ≤1px；无裸露整数英镑或 1 位小数。（定价卡档位价 £0/£19/£49 不计入本条。）",
+      "noWhen": "任一分摊金额缺两位小数、缺千分位、未右对齐、非 tabular 数字、六份额右边缘差 >1px，或出现「£1470」这类整数。",
+      "inputs": "首页 .ticket__amount 与 [data-testid=\"hero-pool\"]；#/pool 的 pool-total、fee-amount、per-point、sum-shares 与 tbody 六行 share。",
+      "steps": [
+        "用正则 /^£\\d{1,3}(,\\d{3})*\\.\\d{2}$/ 校验首页票据与汇总金额。",
+        "读取 6 个份额的 textContent、text-align、font-variant-numeric、right 坐标。",
+        "比较六个 right 的极差。"
+      ],
+      "expected": {
+        "pattern": "^£\\d{1,3}(,\\d{3})*\\.\\d{2}$",
+        "shareTexts": [
+          "£371.37",
+          "£340.42",
+          "£309.47",
+          "£123.79",
+          "£232.11",
+          "£92.84"
+        ],
+        "rightEdgeTolerancePx": 1,
+        "computed": [
+          "text-align: right",
+          "font-variant-numeric: tabular-nums"
+        ]
+      },
+      "referenceTest": "V3 money formatting: pound amounts use two decimals and the six share cells align right with tabular digits"
+    },
+    {
+      "id": "V4",
+      "category": "visual",
+      "question": "390px 手机宽两页是否无横向溢出且员工表卡片化？",
+      "yesWhen": "视口 390×844 时，首页与 #/pool 的 documentElement.scrollWidth 与 body.scrollWidth 均 ≤ innerWidth（390）；分摊器页 6 行员工 tr 计算 display:block，每张卡 x≥0 且 x+width≤390、宽 >300px，6 张按列表顺序自上而下堆叠（y 递增）。",
+      "noWhen": "任一页 scrollWidth > 390、卡片伸到视口右侧之外、员工行在 390 宽仍是表格横向多列、或 6 张卡未纵向堆叠。",
+      "inputs": "Playwright viewport 390×844；打开 #/ 与 #/pool。",
+      "steps": [
+        "在 390 宽打开首页，读取 documentElement.scrollWidth、body.scrollWidth、innerWidth。",
+        "打开 #/pool 重复测量，并读取 tbody tr.staff-row 的 display 与矩形。",
+        "逐张确认卡片在视口内且 y 递增。"
+      ],
+      "expected": {
+        "viewport": "390×844",
+        "maxScrollWidthPx": 390,
+        "staffRowDisplay": "block",
+        "staffCardMinWidthPx": 300,
+        "staffCardCount": 6
+      },
+      "referenceTest": "V4 responsive 390: no horizontal overflow on either page and staff rows stack as cards"
+    },
+    {
+      "id": "V5",
+      "category": "visual",
+      "question": "键盘 Tab 聚焦时控件是否有清晰可见的焦点环？",
+      "yesWhen": "在 1440×900 对 #/ 与 #/pool 分别连续按 Tab，前 6 个焦点停靠点（skip link、品牌、导航链接、header CTA、首页首屏主 CTA；分摊器页第 6 个为 Card tips 输入框）均匹配 :focus-visible，计算 outline-style 为 solid、outline-width ≥3px、outline-color 为 rgb(242, 180, 65)（#F2B441），且 box-shadow 不为 none（墨色外环）；焦点元素宽高 >0。",
+      "noWhen": "任一停靠点不是 :focus-visible、outline 为 none 或宽度 <3px、颜色不是琥珀焦点色、无外环，或该停靠点未聚焦到任何元素。",
+      "inputs": "1440×900 视口，从页面顶部开始按 Tab；共两页各 6 次。",
+      "steps": [
+        "打开首页，按 Tab 六次，记录每次 activeElement 的匹配与计算样式。",
+        "断言 focusVisible、outlineStyle、outlineWidth、outlineColor、boxShadow 与尺寸。",
+        "打开 #/pool 重复。"
+      ],
+      "expected": {
+        "tabStopsPerPage": 6,
+        "focusVisibleSelector": ":focus-visible",
+        "outlineStyle": "solid",
+        "minOutlineWidthPx": 3,
+        "outlineColorRgb": "rgb(242, 180, 65)",
+        "boxShadow": "not none"
+      },
+      "referenceTest": "V5 keyboard focus: the first six tab stops on each page show a visible focus ring"
+    },
+    {
+      "id": "F1",
+      "category": "functional",
+      "question": "切换刷卡手续费开关是否即时重算并还原？",
+      "yesWhen": "分摊器默认开关开启（fee £30.00、pool £1,470.00、per point £61.89）；关闭后立即变为 fee £0.00、pool £1,500.00、per point £63.16、份额为 [378.95, 347.37, 315.79, 126.31, 236.84, 94.74]、Allocated £1,500.00；再次开启恢复 fee £30.00、pool £1,470.00、per point £61.89 与默认六份额。",
+      "noWhen": "切换不重算、只重算池不重算份额/每点、关闭后仍扣手续费、再开启无法恢复默认数值。",
+      "inputs": "#/pool 默认状态；复选框「Deduct 2.5% card fee」。",
+      "steps": [
+        "读取默认 fee、pool、per point 与份额。",
+        "取消勾选开关，读取五项。",
+        "重新勾选，读取并比对默认。"
+      ],
+      "expected": {
+        "on": {
+          "fee": "£30.00",
+          "pool": "£1,470.00",
+          "perPoint": "£61.89",
+          "shares": [
+            "£371.37",
+            "£340.42",
+            "£309.47",
+            "£123.79",
+            "£232.11",
+            "£92.84"
+          ]
+        },
+        "off": {
+          "fee": "£0.00",
+          "pool": "£1,500.00",
+          "perPoint": "£63.16",
+          "shares": [
+            "£378.95",
+            "£347.37",
+            "£315.79",
+            "£126.31",
+            "£236.84",
+            "£94.74"
+          ]
+        }
+      },
+      "referenceTest": "F1 fee switch: switching the card fee off and on recomputes pool, fee and shares"
+    },
+    {
+      "id": "F2",
+      "category": "functional",
+      "question": "非法工时的员工行是否给出提示、标记、该行改为显示 em dash「—」且整行不计入？",
+      "yesWhen": "把 Bea 的工时填为 4.25（或 13、0.3）后：行内出现提示「请输入 0–12 的小时数（0.5 为步进）」，姓名旁出现徽标「待修正」，该行 class 带 is-invalid 且输入 aria-invalid=\"true\"；Bea 的 Points 与 Share 均为「—」；汇总 Needs fixing 显示「待修正 1 行」，Total points 为 21.75，Pool 仍为 £1,470.00，Allocated 为 £1,470.00；其余 5 个有效份额之和恰为 147000 分（整行确实未参与分钱）。三种非法输入均保持同一状态。",
+      "noWhen": "任一非法值未出现精确中文提示/徽标、非法行仍计入点数或份额、其余五人之和不等于 £1,470.00、Invalid count 未显示「待修正 1 行」。",
+      "inputs": "#/pool；Bea Lindqvist 行的小时输入框（默认 4）。",
+      "steps": [
+        "依次填入 4.25、13、0.3。",
+        "每次检查提示文本、徽标、aria-invalid、Points/Share 破折号、invalid-count、total-points、pool、sum-shares。",
+        "将其余 5 个英镑份额转为分求和。"
+      ],
+      "expected": {
+        "invalidInputs": [
+          "4.25",
+          "13",
+          "0.3"
+        ],
+        "errorText": "请输入 0–12 的小时数（0.5 为步进）",
+        "badge": "待修正",
+        "invalidCount": "待修正 1 行",
+        "totalPoints": "21.75",
+        "pool": "£1,470.00",
+        "sumShares": "£1,470.00",
+        "allocatedValidPence": 147000,
+        "affectedRow": {
+          "id": "bea",
+          "name": "Bea Lindqvist",
+          "points": "—",
+          "share": "—"
+        }
+      },
+      "referenceTest": "F2 invalid row: a non-0.5 or out-of-range hour shows the hint, badge and is excluded from the split"
+    },
+    {
+      "id": "F3",
+      "category": "functional",
+      "question": "非法工时改回合法值后，提示消失且分摊精确恢复？",
+      "yesWhen": "把 Bea 工时改为 13（非法）再改为 4：行内错误提示与「待修正」徽标消失、行不再 is-invalid、输入 aria-invalid=\"false\"、invalid-count 为「待修正 0 行」、Bea Points 为「2」、Share 为「£123.79」、Total points 为 23.75，六人份额恢复默认 [371.37, 340.42, 309.47, 123.79, 232.11, 92.84] 且 Allocated 为 £1,470.00。",
+      "noWhen": "提示/徽标残留、invalid-count 未归零、Bea 份额或点数错误、其他五人未恢复默认份额、合计不等于 £1,470.00。",
+      "inputs": "#/pool；Bea 行工时输入框。",
+      "steps": [
+        "填 13，确认错误态与 invalid-count。",
+        "填 4，确认错误态清除。",
+        "读取 Bea 的 Points/Share、total-points 与全部六份额、sum-shares。"
+      ],
+      "expected": {
+        "afterFixHours": "4",
+        "points": "2",
+        "share": "£123.79",
+        "totalPoints": "23.75",
+        "invalidCount": "待修正 0 行",
+        "shares": [
+          "£371.37",
+          "£340.42",
+          "£309.47",
+          "£123.79",
+          "£232.11",
+          "£92.84"
+        ],
+        "sumShares": "£1,470.00"
+      },
+      "referenceTest": "F3 correction: fixing an invalid hour clears the warning and restores the exact default split"
+    },
+    {
+      "id": "F4",
+      "category": "functional",
+      "question": "修改金额、开关与工时后刷新页面，输入与结果是否保留？",
+      "yesWhen": "将 Card tips 改为 600、Cash tips 改为 100、关闭手续费、Bea 工时改为 2 后：Pool 为 £700.00、Total points 为 22.75。整页刷新后：card 输入值为「600」、cash 为「100」、开关未勾选、Bea 工时为「2」、Nell 工时仍为「6」；Pool 仍为 £700.00、fee 为 £0.00、Total points 为 22.75；localStorage 键 splitpot-night 的 JSON 中 cardTips=600、cashTips=100、feeEnabled=false、Bea={id:bea,role:barback,hours:2}、Nell={id:nell,role:bartender,hours:6}。",
+      "noWhen": "刷新后任一输入回默认、计算结果变化、存储不存在或字段值与界面不一致（包括把 600 存成 600.00 导致回填不等）。",
+      "inputs": "#/pool：card-input、cash-input、fee-toggle、Bea 行 hours-input；刷新浏览器。",
+      "steps": [
+        "逐项填入 600 / 100 / 取消勾选 / 2，读取 pool 与 total-points。",
+        "page.reload()。",
+        "读取输入值、开关状态、pool/fee/total-points 与 localStorage JSON。"
+      ],
+      "expected": {
+        "edited": {
+          "cardTips": "600",
+          "cashTips": "100",
+          "feeEnabled": false,
+          "beaHours": "2"
+        },
+        "pool": "£700.00",
+        "fee": "£0.00",
+        "totalPoints": "22.75",
+        "storageKey": "splitpot-night",
+        "storage": {
+          "version": 1,
+          "feeEnabled": false,
+          "bea": {
+            "id": "bea",
+            "role": "barback",
+            "hours": "2"
+          },
+          "nell": {
+            "id": "nell",
+            "role": "bartender",
+            "hours": "6"
+          }
+        }
+      },
+      "referenceTest": "F4 persistence: edited amounts, fee switch and staff hours survive a full reload"
+    },
+    {
+      "id": "F5",
+      "category": "functional",
+      "question": "点击「重置示例」是否恢复默认输入、默认结果并写回存储？",
+      "yesWhen": "将 card 改为 600、关闭手续费、Bea 工时改为 2、Nell 岗位改为 Host 后（Pool £900.00），点击「重置示例」：card 回到 1200、cash 300、开关勾选、六人工时回到 6 / 5.5 / 5 / 4 / 5 / 3、Nell 岗位回 Bartender；Pool £1,470.00、fee £30.00、Total points 23.75、Per point £61.89、invalid-count「待修正 0 行」、六份额为默认值；localStorage 的 splitpot-night 同步为默认（cardTips 1200、cashTips 300、feeEnabled true、六人默认岗位与工时）。",
+      "noWhen": "重置后任一输入/岗位未回默认、结果错误、仅表单回默认而存储未更新、或仍需手动刷新才恢复。",
+      "inputs": "#/pool；先做四处修改，再点击 reset-btn（重置示例）。",
+      "steps": [
+        "修改 card=600、fee off、Bea=2、Nell role=host，确认 pool=£900.00。",
+        "点击重置示例。",
+        "读取全部输入、岗位、汇总、六份额与 localStorage JSON。"
+      ],
+      "expected": {
+        "preResetPool": "£900.00",
+        "defaults": {
+          "cardTips": "1200",
+          "cashTips": "300",
+          "feeEnabled": true,
+          "hours": {
+            "nell": "6",
+            "kit": "5.5",
+            "ravi": "5",
+            "bea": "4",
+            "hugo": "5",
+            "ines": "3"
+          },
+          "nellRole": "bartender"
+        },
+        "pool": "£1,470.00",
+        "fee": "£30.00",
+        "totalPoints": "23.75",
+        "perPoint": "£61.89",
+        "invalidCount": "待修正 0 行",
+        "shares": [
+          "£371.37",
+          "£340.42",
+          "£309.47",
+          "£123.79",
+          "£232.11",
+          "£92.84"
+        ]
+      },
+      "referenceTest": "F5 reset: the reset button restores the sample night, the form and the stored state"
+    },
+    {
+      "id": "Q1",
+      "category": "quantitative",
+      "question": "默认状态下 Pool 与 Per point 是否精确等于 £1,470.00 与 £61.89？",
+      "yesWhen": "打开 #/pool 后无需任何操作：Card tips 为 1200、Cash tips 为 300、开关勾选；fee-amount 为 £30.00、pool-total 为 £1,470.00、total-points 为 23.75、per-point 为 £61.89（全部按文本精确匹配）。",
+      "noWhen": "任一数值与上述不符（如 per point 显示 £61.90、£61.8 或 1470 缺格式）。",
+      "inputs": "#/pool 默认页面。",
+      "steps": [
+        "打开 #/pool，等待汇总渲染。",
+        "读取两个输入值、开关状态与 fee/pool/points/per-point 文本。"
+      ],
+      "expected": {
+        "cardTips": "1200",
+        "cashTips": "300",
+        "feeEnabled": true,
+        "fee": "£30.00",
+        "pool": "£1,470.00",
+        "totalPoints": "23.75",
+        "perPoint": "£61.89"
+      },
+      "referenceTest": "Q1 default pool: £1,470.00, fee £30.00, 23.75 points and £61.89 per point"
+    },
+    {
+      "id": "Q2",
+      "category": "quantitative",
+      "question": "默认六人份额是否逐项正确且合计为 £1,470.00？",
+      "yesWhen": "默认状态下，按 Nell / Kit / Ravi / Bea / Hugo / Ines 顺序的六份额文本恰为 £371.37、£340.42、£309.47、£123.79、£232.11、£92.84；sum-shares 与表尾合计均为 £1,470.00，表尾总点数为 23.75；把六份额换算为分相加等于 147000 分。",
+      "noWhen": "任一人的份额不同、顺序错位、合计不是 £1,470.00 或六份额求和不是 147000 分。",
+      "inputs": "#/pool 默认状态。",
+      "steps": [
+        "读取 tbody 六行份额文本并与期望数组逐项比对。",
+        "读取 Allocated 与表尾合计/总点数。",
+        "按 £ 文本换算为分求和。"
+      ],
+      "expected": {
+        "order": [
+          "Nell Abara",
+          "Kit Sorensen",
+          "Ravi Menon",
+          "Bea Lindqvist",
+          "Hugo Traoré",
+          "Ines Duarte"
+        ],
+        "shares": [
+          "£371.37",
+          "£340.42",
+          "£309.47",
+          "£123.79",
+          "£232.11",
+          "£92.84"
+        ],
+        "sumShares": "£1,470.00",
+        "totalPoints": "23.75",
+        "sumPence": 147000
+      },
+      "referenceTest": "Q2 default shares: six exact amounts in list order and they sum to £1,470.00"
+    },
+    {
+      "id": "Q3",
+      "category": "quantitative",
+      "question": "关闭手续费后，Pool、Per point 与六份额是否等于最大余数法样例？",
+      "yesWhen": "默认状态取消勾选手续费开关后：fee 为 £0.00、pool 为 £1,500.00、total-points 为 23.75、per-point 为 £63.16、Allocated 为 £1,500.00；六份额依次为 £378.95、£347.37、£315.79、£126.31、£236.84、£94.74，换算为分求和等于 150000 分（不是 £1,500.01）。",
+      "noWhen": "任一值不符、合计为 £1,500.01 或 149999 分、普通四舍五入导致某人多/少一分。",
+      "inputs": "#/pool；取消勾选 fee-toggle。",
+      "steps": [
+        "取消勾选。",
+        "读取 fee、pool、total-points、per-point、六份额、sum-shares。",
+        "把六份额换成便士求和。"
+      ],
+      "expected": {
+        "fee": "£0.00",
+        "pool": "£1,500.00",
+        "totalPoints": "23.75",
+        "perPoint": "£63.16",
+        "shares": [
+          "£378.95",
+          "£347.37",
+          "£315.79",
+          "£126.31",
+          "£236.84",
+          "£94.74"
+        ],
+        "sumShares": "£1,500.00",
+        "sumPence": 150000
+      },
+      "referenceTest": "Q3 fee off: pool £1,500.00, £63.16 per point and the six largest-remainder shares total exactly"
+    },
+    {
+      "id": "Q4",
+      "category": "quantitative",
+      "question": "Bea 工时改为 2 后，总点数、Per point 与六份额是否精确重算？",
+      "yesWhen": "默认状态下把 Bea Lindqvist 的工时改为 2：total-points 为 22.75、pool 为 £1,470.00、per-point 为 £64.62、Bea 的 Points 为「1」；六份额依次为 £387.69、£355.38、£323.08、£64.62、£242.31、£96.92，Allocated 为 £1,470.00，六份额便士和为 147000。",
+      "noWhen": "任一显示不符、Bea 点数不是 1、合计不等于 £1,470.00。",
+      "inputs": "#/pool；Bea 行 hours-input 由 4 改为 2。",
+      "steps": [
+        "填写 2。",
+        "读取 total-points、pool、per-point、Bea Points、六份额、sum-shares。",
+        "把份额换成便士求和。"
+      ],
+      "expected": {
+        "beaHours": "2",
+        "totalPoints": "22.75",
+        "pool": "£1,470.00",
+        "perPoint": "£64.62",
+        "beaPoints": "1",
+        "shares": [
+          "£387.69",
+          "£355.38",
+          "£323.08",
+          "£64.62",
+          "£242.31",
+          "£96.92"
+        ],
+        "sumShares": "£1,470.00",
+        "sumPence": 147000
+      },
+      "referenceTest": "Q4 Bea at 2h: 22.75 points, £64.62 per point and exact shares [387.69, 355.38, 323.08, 64.62, 242.31, 96.92]"
+    },
+    {
+      "id": "Q5",
+      "category": "quantitative",
+      "question": "Nell 岗位改为 Barback 后，总点数、Per point 与六份额是否精确重算？",
+      "yesWhen": "默认状态下把 Nell Abara 的岗位由 Bartender 改为 Barback：role-select 值为 barback、Nell Points 为「3」、total-points 为 20.75、pool 为 £1,470.00、per-point 为 £70.84；六份额依次为 £212.53、£389.64、£354.22、£141.69、£265.66、£106.26，Allocated 为 £1,470.00，六份额便士和为 147000。",
+      "noWhen": "任一显示不符、Nell 点数不是 3、岗位未切换或合计不等于 £1,470.00。",
+      "inputs": "#/pool；Nell 行 role-select 由 bartender 改为 barback。",
+      "steps": [
+        "选择 barback。",
+        "读取 role 值、Nell Points、total-points、pool、per-point、六份额、sum-shares。",
+        "把份额换成便士求和。"
+      ],
+      "expected": {
+        "role": "barback",
+        "nellPoints": "3",
+        "totalPoints": "20.75",
+        "pool": "£1,470.00",
+        "perPoint": "£70.84",
+        "shares": [
+          "£212.53",
+          "£389.64",
+          "£354.22",
+          "£141.69",
+          "£265.66",
+          "£106.26"
+        ],
+        "sumShares": "£1,470.00",
+        "sumPence": 147000
+      },
+      "referenceTest": "Q5 Nell as Barback: 20.75 points, £70.84 per point and exact shares [212.53, 389.64, 354.22, 141.69, 265.66, 106.26]"
+    }
+  ],
+  "supplementaryChecks": [
+    {
+      "id": "X1",
+      "name": "复制分摊表",
+      "yesWhen": "点击「复制分摊表」后状态区显示「已复制分摊表」且写入剪贴板的文本逐字等于 11 行模板（默认数据见 brief/v3.md 4.4）；失败时显示「复制失败，请手动选择」。",
+      "referenceTest": "Extras: copy button writes the full 11-line split table and announces success"
+    },
+    {
+      "id": "X2",
+      "name": "金额非法提示",
+      "yesWhen": "Card tips 填 -5 或清空时出现「请输入不小于 0 的金额」、aria-invalid=\"true\"，fee/pool/per-point/Allocated 与六份额均为「—」；改回 1200 后提示消失并恢复默认全部数值。",
+      "referenceTest": "Extras: an empty or negative amount shows the Chinese hint, dashes the pool and recovers on fix"
+    },
+    {
+      "id": "X3",
+      "name": "坏存储回退",
+      "yesWhen": "localStorage 的 splitpot-night 为坏 JSON 或 version 不为 1 时，刷新后页面回退默认池 £1,470.00、card 1200、开关勾选、默认六份额且无控制台错误。",
+      "referenceTest": "Extras: corrupt or wrong-version saved data falls back to the sample night"
+    },
+    {
+      "id": "X4",
+      "name": "hash 路由与不整页刷新",
+      "yesWhen": "首页主 CTA 点击后 hash 为 #/pool 且页面只切换视图（window 上注入的标记保留）；header CTA 回 #/ 同样不整页刷新；前进后退与在 #/pool 刷新仍停留在分摊器。",
+      "referenceTest": "Extras: links use hash routing, deep links survive reload and the header CTA switches pages without a page load"
+    },
+    {
+      "id": "X5",
+      "name": "无控制台/页面错误",
+      "yesWhen": "每个 Playwright 用例期间 console error、pageerror 与 requestfailed 计数均为 0（由测试的 beforeEach/afterEach 自动断言）。",
+      "referenceTest": "所有用例的 afterEach 公共断言"
+    },
+    {
+      "id": "X6",
+      "name": "参考截图",
+      "yesWhen": "Visual captures 用例生成 docs/screenshots/01-home-1440.png、02-home-390.png、03-pool-1440.png、04-pool-390.png、05-pool-invalid-1440.png、06-pool-copied-1440.png 六张非空 PNG。",
+      "referenceTest": "Visual captures: screenshots for README and VERIFY"
+    }
+  ]
+}

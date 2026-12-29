@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 2420" width="1440" height="2420" role="img" aria-label="Splitpot home page wireframe at 1440 pixels with annotations">
+<rect x="0" y="0" width="1440" height="2420" rx="0" fill="#F6F0E4" stroke="none" stroke-width="1"/>
+<text x="32" y="34" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#14201B" text-anchor="start">Splitpot · 首页线框 home-1440 · 视口 1440 × 900（完整长页约 2420）· 内容容器 1200px，左右留白 120</text>
+<line x1="120" y1="56" x2="120" y2="2360" stroke="#C65D3B" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="1320" y1="56" x2="1320" y2="2360" stroke="#C65D3B" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="0" y="68" width="1440" height="72" rx="0" fill="#14201B" stroke="#14201B" stroke-width="1"/>
+<circle cx="142" cy="104" r="12" fill="#F2B441"/>
+<text x="160" y="109" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="start">Splitpot</text>
+<text x="640" y="109" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="normal" fill="#FFFFFF" text-anchor="start">Overview</text>
+<text x="730" y="109" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="normal" fill="#FFFFFF" text-anchor="start">Tip splitter</text>
+<rect x="1170" y="86" width="150" height="36" rx="18" fill="#F2B441" stroke="none" stroke-width="1"/>
+<text x="1245" y="109" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#14201B" text-anchor="middle">Split tonight's tips</text>
+<text x="1380" y="104" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#C65D3B" text-anchor="end">sticky header · 72px</text>
+<rect x="0" y="140" width="1440" height="470" rx="0" fill="#14201B" stroke="#14201B" stroke-width="1"/>
+<text x="132" y="214" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#F2B441" text-anchor="start">NIGHTLY TIP SPLITTING FOR INDEPENDENTS</text>
+<text x="120" y="290" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="700" fill="#FFFFFF" text-anchor="start">Tips tonight.</text>
+<text x="120" y="345" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="700" fill="#FFFFFF" text-anchor="start">Fair shares by</text>
+<text x="192" y="345" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="700" fill="#F2B441" text-anchor="start">closing time.</text>
+<text x="120" y="392" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="normal" fill="#D9D6CE" text-anchor="start">Splitpot turns card and cash tips into one clean,</text>
+<text x="120" y="416" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="normal" fill="#D9D6CE" text-anchor="start">auditable split for pubs and cafés.</text>
+<rect x="120" y="446" width="200" height="48" rx="24" fill="#F2B441" stroke="none" stroke-width="1"/>
+<text x="220" y="476" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#14201B" text-anchor="middle">Split tonight's tips</text>
+<rect x="334" y="446" width="140" height="48" rx="24" fill="#14201B" stroke="#FFFFFF" stroke-width="1"/>
+<text x="404" y="476" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">See pricing</text>
+<text x="120" y="532" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#C9C5BC" text-anchor="start">No card-reader connection   ·   Works offline   ·   Free Solo plan</text>
+<rect x="830" y="180" width="490" height="380" rx="28" fill="#FCF8EE" stroke="#14201B" stroke-width="1"/>
+<text x="858" y="218" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#A96510" text-anchor="start">THE SALTY FINCH · SUNDAY CLOSE</text>
+<text x="858" y="248" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#14201B" text-anchor="start">Tonight's split</text>
+<rect x="1210" y="196" width="90" height="28" rx="14" fill="#14201B" stroke="none" stroke-width="1"/>
+<text x="1255" y="215" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Pool £1,470.00</text>
+<text x="858" y="276" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="650" fill="#14201B" text-anchor="start">Nell Abara</text>
+<text x="858" y="289" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="normal" fill="#5E6B63" text-anchor="start">Bartender · 6</text>
+<text x="1280" y="280" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#14201B" text-anchor="end">£371.37</text>
+<line x1="858" y1="295" x2="1280" y2="295" stroke="#D8CFBC" stroke-width="1" />
+<text x="858" y="319" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="650" fill="#14201B" text-anchor="start">Kit Sorensen</text>
+<text x="858" y="332" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="normal" fill="#5E6B63" text-anchor="start">Server · 5.5</text>
+<text x="1280" y="323" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#14201B" text-anchor="end">£340.42</text>
+<line x1="858" y1="338" x2="1280" y2="338" stroke="#D8CFBC" stroke-width="1" />
+<text x="858" y="362" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="650" fill="#14201B" text-anchor="start">Ravi Menon</text>
+<text x="858" y="375" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="normal" fill="#5E6B63" text-anchor="start">Server · 5</text>
+<text x="1280" y="366" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#14201B" text-anchor="end">£309.47</text>
+<line x1="858" y1="381" x2="1280" y2="381" stroke="#D8CFBC" stroke-width="1" />
+<text x="858" y="405" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="650" fill="#14201B" text-anchor="start">Bea Lindqvist</text>
+<text x="858" y="418" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="normal" fill="#5E6B63" text-anchor="start">Barback · 4</text>
+<text x="1280" y="409" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#14201B" text-anchor="end">£123.79</text>
+<line x1="858" y1="424" x2="1280" y2="424" stroke="#D8CFBC" stroke-width="1" />
+<text x="858" y="448" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="650" fill="#14201B" text-anchor="start">Hugo Traoré</text>
+<text x="858" y="461" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="normal" fill="#5E6B63" text-anchor="start">Kitchen · 5</text>
+<text x="1280" y="452" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#14201B" text-anchor="end">£232.11</text>
+<line x1="858" y1="467" x2="1280" y2="467" stroke="#D8CFBC" stroke-width="1" />
+<text x="858" y="491" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="650" fill="#14201B" text-anchor="start">Ines Duarte</text>
+<text x="858" y="504" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="normal" fill="#5E6B63" text-anchor="start">Host · 3</text>
+<text x="1280" y="495" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#14201B" text-anchor="end">£92.84</text>
+<line x1="858" y1="510" x2="1280" y2="510" stroke="#D8CFBC" stroke-width="1" />
+<text x="858" y="548" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5E6B63" text-anchor="start">23.75 points · £61.89 per point</text>
+<text x="1330" y="548" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#C65D3B" text-anchor="end">22 px inner padding · radius 28</text>
+<rect x="0" y="610" width="1440" height="56" rx="0" fill="#EFE7D7" stroke="none" stroke-width="1"/>
+<text x="120" y="644" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#5E6B63" text-anchor="start">CLOSING-TIME REGULARS</text>
+<text x="520" y="644" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="italic" fill="#14201B" text-anchor="start">The Salty Finch</text>
+<text x="800" y="644" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="italic" fill="#14201B" text-anchor="start">Marrow Lane Café</text>
+<text x="1080" y="644" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="italic" fill="#14201B" text-anchor="start">Two Tides Bar</text>
+<text x="120" y="726" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#A96510" text-anchor="start">WHY OWNERS KEEP IT OPEN</text>
+<text x="120" y="766" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#14201B" text-anchor="start">Three small promises. One fairer close.</text>
+<text x="120" y="794" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#C65D3B" text-anchor="start">Section head max-width 720px; 92px vertical rhythm.</text>
+<rect x="120" y="826" width="384" height="170" rx="18" fill="#FCF8EE" stroke="#D8CFBC" stroke-width="1"/>
+<text x="144" y="870" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#C65D3B" text-anchor="start">01</text>
+<text x="144" y="904" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#14201B" text-anchor="start">Fair by the half-hour</text>
+<text x="144" y="930" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5E6B63" text-anchor="start">Three lines of supporting body copy;</text>
+<text x="144" y="948" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5E6B63" text-anchor="start">card padding 28px, gap 24px.</text>
+<rect x="528" y="826" width="384" height="170" rx="18" fill="#FCF8EE" stroke="#D8CFBC" stroke-width="1"/>
+<text x="552" y="870" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#C65D3B" text-anchor="start">02</text>
+<text x="552" y="904" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#14201B" text-anchor="start">To the penny, every time</text>
+<text x="552" y="930" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5E6B63" text-anchor="start">Three lines of supporting body copy;</text>
+<text x="552" y="948" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5E6B63" text-anchor="start">card padding 28px, gap 24px.</text>
+<rect x="936" y="826" width="384" height="170" rx="18" fill="#FCF8EE" stroke="#D8CFBC" stroke-width="1"/>
+<text x="960" y="870" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#C65D3B" text-anchor="start">03</text>
+<text x="960" y="904" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#14201B" text-anchor="start">Sorted before last orders</text>
+<text x="960" y="930" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5E6B63" text-anchor="start">Three lines of supporting body copy;</text>
+<text x="960" y="948" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5E6B63" text-anchor="start">card padding 28px, gap 24px.</text>
+<rect x="0" y="1020" width="1440" height="470" rx="0" fill="#EFE7D7" stroke="none" stroke-width="1"/>
+<text x="720" y="1060" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#A96510" text-anchor="middle">SIMPLE PRICING</text>
+<text x="720" y="1102" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#14201B" text-anchor="middle">Start free. Pay when the whole team is in.</text>
+<text x="720" y="1126" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#C65D3B" text-anchor="middle">Pricing grid: 3 × minmax(0,1fr), gap 24px, equal height</text>
+<rect x="120" y="1160" width="384" height="290" rx="28" fill="#FCF8EE" stroke="#D8CFBC" stroke-width="1"/>
+<text x="144" y="1200" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#14201B" text-anchor="start">Solo</text>
+<text x="144" y="1244" font-family="Segoe UI, Arial, sans-serif" font-size="42" font-weight="700" fill="#14201B" text-anchor="start">£0</text>
+<text x="144" y="1266" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5E6B63" text-anchor="start">forever</text>
+<text x="144" y="1304" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5E6B63" text-anchor="start">✓  Feature line 1</text>
+<text x="144" y="1328" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5E6B63" text-anchor="start">✓  Feature line 2</text>
+<text x="144" y="1352" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5E6B63" text-anchor="start">✓  Feature line 3</text>
+<text x="144" y="1376" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5E6B63" text-anchor="start">✓  Feature line 4</text>
+<rect x="144" y="1404" width="336" height="40" rx="20" fill="transparent" stroke="#D8CFBC" stroke-width="1"/>
+<text x="312" y="1429" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#14201B" text-anchor="middle">Start free</text>
+<rect x="528" y="1160" width="384" height="290" rx="28" fill="#14201B" stroke="#F2B441" stroke-width="1"/>
+<text x="552" y="1200" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="start">Venue</text>
+<rect x="812" y="1178" width="86" height="24" rx="12" fill="#F2B441" stroke="none" stroke-width="1"/>
+<text x="855" y="1194" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#14201B" text-anchor="middle">Most popular</text>
+<text x="552" y="1244" font-family="Segoe UI, Arial, sans-serif" font-size="42" font-weight="700" fill="#FFFFFF" text-anchor="start">£19</text>
+<text x="552" y="1266" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#D9D6CE" text-anchor="start">per venue / month</text>
+<text x="552" y="1304" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#E9E4D9" text-anchor="start">✓  Feature line 1</text>
+<text x="552" y="1328" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#E9E4D9" text-anchor="start">✓  Feature line 2</text>
+<text x="552" y="1352" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#E9E4D9" text-anchor="start">✓  Feature line 3</text>
+<text x="552" y="1376" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#E9E4D9" text-anchor="start">✓  Feature line 4</text>
+<rect x="552" y="1404" width="336" height="40" rx="20" fill="#F2B441" stroke="none" stroke-width="1"/>
+<text x="720" y="1429" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#14201B" text-anchor="middle">Start with Venue</text>
+<rect x="936" y="1160" width="384" height="290" rx="28" fill="#FCF8EE" stroke="#D8CFBC" stroke-width="1"/>
+<text x="960" y="1200" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#14201B" text-anchor="start">Group</text>
+<text x="960" y="1244" font-family="Segoe UI, Arial, sans-serif" font-size="42" font-weight="700" fill="#14201B" text-anchor="start">£49</text>
+<text x="960" y="1266" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5E6B63" text-anchor="start">per group / month</text>
+<text x="960" y="1304" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5E6B63" text-anchor="start">✓  Feature line 1</text>
+<text x="960" y="1328" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5E6B63" text-anchor="start">✓  Feature line 2</text>
+<text x="960" y="1352" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5E6B63" text-anchor="start">✓  Feature line 3</text>
+<text x="960" y="1376" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5E6B63" text-anchor="start">✓  Feature line 4</text>
+<rect x="960" y="1404" width="336" height="40" rx="20" fill="transparent" stroke="#D8CFBC" stroke-width="1"/>
+<text x="1128" y="1429" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#14201B" text-anchor="middle">Choose Group</text>
+<text x="120" y="1560" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#A96510" text-anchor="start">NOTES FROM THE PASS</text>
+<text x="120" y="1600" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#14201B" text-anchor="start">What changed at the end of the night.</text>
+<rect x="120" y="1630" width="384" height="190" rx="18" fill="#FFFFFF" stroke="#D8CFBC" stroke-width="1"/>
+<text x="144" y="1676" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="700" fill="#C65D3B" text-anchor="start">“</text>
+<text x="144" y="1700" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="normal" fill="#14201B" text-anchor="start">Two-line testimonial quote in display serif</text>
+<text x="144" y="1722" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="normal" fill="#14201B" text-anchor="start">from an owner at a fictional venue.</text>
+<circle cx="166" cy="1782" r="21" fill="#14201B"/>
+<text x="166" y="1787" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#F2B441" text-anchor="middle">PS</text>
+<text x="200" y="1778" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#14201B" text-anchor="start">Priya Shah</text>
+<text x="200" y="1795" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="normal" fill="#5E6B63" text-anchor="start">Owner · The Salty Finch</text>
+<rect x="528" y="1630" width="384" height="190" rx="18" fill="#14201B" stroke="#D8CFBC" stroke-width="1"/>
+<text x="552" y="1676" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="700" fill="#F2B441" text-anchor="start">“</text>
+<text x="552" y="1700" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="normal" fill="#FFFFFF" text-anchor="start">Two-line testimonial quote in display serif</text>
+<text x="552" y="1722" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="normal" fill="#FFFFFF" text-anchor="start">from an owner at a fictional venue.</text>
+<circle cx="574" cy="1782" r="21" fill="#F2B441"/>
+<text x="574" y="1787" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#14201B" text-anchor="middle">TF</text>
+<text x="608" y="1778" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="start">Tomás Ferreira</text>
+<text x="608" y="1795" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="normal" fill="#D9D6CE" text-anchor="start">General Manager · Marrow Lane Café</text>
+<rect x="936" y="1630" width="384" height="190" rx="18" fill="#FFFFFF" stroke="#D8CFBC" stroke-width="1"/>
+<text x="960" y="1676" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="700" fill="#C65D3B" text-anchor="start">“</text>
+<text x="960" y="1700" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="normal" fill="#14201B" text-anchor="start">Two-line testimonial quote in display serif</text>
+<text x="960" y="1722" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="normal" fill="#14201B" text-anchor="start">from an owner at a fictional venue.</text>
+<circle cx="982" cy="1782" r="21" fill="#14201B"/>
+<text x="982" y="1787" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#F2B441" text-anchor="middle">EW</text>
+<text x="1016" y="1778" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#14201B" text-anchor="start">Elena Whitcombe</text>
+<text x="1016" y="1795" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="normal" fill="#5E6B63" text-anchor="start">Owner · Two Tides Bar</text>
+<rect x="0" y="1850" width="1440" height="230" rx="0" fill="#EFE7D7" stroke="none" stroke-width="1"/>
+<text x="120" y="1900" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#A96510" text-anchor="start">QUESTIONS, ANSWERED</text>
+<text x="120" y="1938" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#14201B" text-anchor="start">The bits owners ask before the first split.</text>
+<text x="120" y="1964" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5E6B63" text-anchor="start">Left column 0.82fr; right column 1.18fr;</text>
+<text x="120" y="1982" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5E6B63" text-anchor="start">4 native <details> rows with + icons.</text>
+<line x1="660" y1="1890" x2="1320" y2="1890" stroke="#D8CFBC" stroke-width="1" />
+<text x="680" y="1916" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#14201B" text-anchor="start">Do we need to connect our card machine?</text>
+<text x="1300" y="1916" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#14201B" text-anchor="middle">+</text>
+<line x1="660" y1="1932" x2="1320" y2="1932" stroke="#D8CFBC" stroke-width="1" />
+<text x="680" y="1958" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#14201B" text-anchor="start">How does Splitpot divide the money?</text>
+<text x="1300" y="1958" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#14201B" text-anchor="middle">+</text>
+<line x1="660" y1="1974" x2="1320" y2="1974" stroke="#D8CFBC" stroke-width="1" />
+<text x="680" y="2000" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#14201B" text-anchor="start">Is the free Solo plan really free?</text>
+<text x="1300" y="2000" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#14201B" text-anchor="middle">+</text>
+<line x1="660" y1="2016" x2="1320" y2="2016" stroke="#D8CFBC" stroke-width="1" />
+<text x="680" y="2042" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#14201B" text-anchor="start">Where does our data go?</text>
+<text x="1300" y="2042" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#14201B" text-anchor="middle">+</text>
+<rect x="0" y="2100" width="1440" height="170" rx="0" fill="#14201B" stroke="#14201B" stroke-width="1"/>
+<text x="120" y="2150" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#F2B441" text-anchor="start">READY WHEN THE TILL IS</text>
+<text x="120" y="2196" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#FFFFFF" text-anchor="start">Last orders? Split first.</text>
+<rect x="1180" y="2140" width="140" height="46" rx="23" fill="#F2B441" stroke="none" stroke-width="1"/>
+<text x="1250" y="2168" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#14201B" text-anchor="middle">Open the splitter</text>
+<rect x="0" y="2290" width="1440" height="130" rx="0" fill="#1E3128" stroke="#1E3128" stroke-width="1"/>
+<text x="120" y="2338" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="start">Splitpot</text>
+<text x="120" y="2362" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#B9BDB5" text-anchor="start">Fair tips for independent pubs and cafés.</text>
+<text x="800" y="2338" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#B9BDB5" text-anchor="start">Overview   ·   Tip splitter   ·   Back to top</text>
+<text x="120" y="2396" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="normal" fill="#8E988F" text-anchor="start">Footer note: Splitpot is a demonstration brand; venues, people and quotes are fictional.</text>
+</svg>
