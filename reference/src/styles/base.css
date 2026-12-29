@@ -1,0 +1,75 @@
+/* Splitpot base: tokens, reset, shared controls. Tokens are also injected from
+   src/design-tokens.json at boot; these values keep the first paint identical. */
+:root {
+  --sp-ink: #14201B;
+  --sp-ink-2: #1E3128;
+  --sp-paper: #F6F0E4;
+  --sp-card: #FCF8EE;
+  --sp-white: #FFFFFF;
+  --sp-amber: #F2B441;
+  --sp-amber-deep: #A96510;
+  --sp-terracotta: #C65D3B;
+  --sp-sage: #A9BDA5;
+  --sp-muted: #5E6B63;
+  --sp-line: #D8CFBC;
+  --sp-danger: #B3261E;
+  --sp-focus: #F2B441;
+  --sp-radius-sm: 10px;
+  --sp-radius-md: 18px;
+  --sp-radius-lg: 28px;
+  --sp-radius-pill: 999px;
+  --sp-shadow-card: 0 18px 40px -24px rgba(20, 32, 27, 0.35);
+  --sp-shadow-soft: 0 8px 24px -12px rgba(20, 32, 27, 0.25);
+  --sp-font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --sp-font-body: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --sp-font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --sp-container: 1200px;
+  --sp-gutter: 24px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--sp-font-body); font-size: 16px; line-height: 1.55; color: var(--sp-ink); background: var(--sp-paper); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+h1, h2, h3, h4 { margin: 0; font-family: var(--sp-font-display); font-weight: 600; line-height: 1.08; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+img, svg { display: block; max-width: 100%; }
+code { font-family: var(--sp-font-mono); font-size: 0.92em; }
+
+.app-shell { display: flex; flex-direction: column; min-height: 100vh; }
+.app-shell > main { flex: 1; }
+.container { width: min(var(--sp-container), calc(100% - 2 * var(--sp-gutter))); margin-inline: auto; }
+@media (max-width: 640px) { .container { width: calc(100% - 32px); } }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.skip-link { position: fixed; top: 10px; left: 10px; z-index: 100; transform: translateY(-200%); display: inline-flex; padding: 10px 16px; border-radius: 8px; background: var(--sp-ink); color: #fff; font-weight: 650; text-decoration: none; }
+.skip-link:focus-visible { transform: none; }
+
+:focus-visible { outline: 3px solid var(--sp-focus); outline-offset: 3px; box-shadow: 0 0 0 5px var(--sp-ink); border-radius: 4px; }
+:focus:not(:focus-visible) { outline: none; }
+
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sp-amber-deep); }
+.eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+.eyebrow--light { color: var(--sp-amber); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border: 1px solid transparent; border-radius: var(--sp-radius-pill); font-size: 15px; font-weight: 650; line-height: 1.2; text-align: center; text-decoration: none; white-space: nowrap; transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
+.btn:hover { transform: translateY(-1px); }
+.btn--amber { background: var(--sp-amber); color: var(--sp-ink); }
+.btn--amber:hover { background: #FFC860; }
+.btn--ghost { background: transparent; color: var(--sp-white); border-color: rgba(255, 255, 255, 0.35); }
+.btn--ghost:hover { border-color: var(--sp-amber); color: var(--sp-amber); }
+.btn--outline { background: transparent; color: var(--sp-ink); border-color: var(--sp-line); }
+.btn--outline:hover { border-color: var(--sp-ink); }
+.btn--small { padding: 9px 16px; font-size: 13.5px; }
+.btn--large { padding: 15px 28px; font-size: 16px; }
+.btn--block { display: flex; width: 100%; }
+
+.money { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; letter-spacing: -0.01em; }
+.link-button { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; text-decoration: underline; text-underline-offset: 3px; }

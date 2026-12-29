@@ -1,0 +1,10 @@
+<testimonial-card>
+  <figure class={ "quote-card" + (props.item.dark ? " quote-card--dark" : "") } data-testid="testimonial">
+    <div class="quote-card__mark" aria-hidden="true">“</div>
+    <blockquote><p>{ props.item.quote }</p></blockquote>
+    <figcaption>
+      <span class="avatar" aria-hidden="true">{ props.item.initials }</span>
+      <span class="quote-card__who"><strong>{ props.item.name }</strong><em>{ props.item.role } · { props.item.venue }</em></span>
+    </figcaption>
+  </figure>
+</testimonial-card>

@@ -1,0 +1,187 @@
+<pool-page>
+  <div class="pool-page" data-testid="pool-page">
+    <section class="pool-hero" aria-labelledby="pool-title">
+      <div class="container pool-hero__inner" data-grid="pool-hero">
+        <div class="pool-hero__copy">
+          <p class="eyebrow eyebrow--light">Night split · closes at 11</p>
+          <h1 id="pool-title">Split tonight's tips, to the penny.</h1>
+          <p class="pool-hero__lede">Enter card and cash tips, check each person's hours and role, and Splitpot works out every share. Nothing leaves this browser.</p>
+        </div>
+        <p class="pool-hero__badge"><span class="pool-hero__badge-dot" aria-hidden="true"></span>Saved on this device</p>
+      </div>
+    </section>
+
+    <section class="pool-section" aria-label="Tip splitter workspace">
+      <div class="container pool-shell" data-testid="pool-shell" data-grid="pool">
+        <div class="pool-setup" data-testid="pool-setup">
+          <div class="field">
+            <label class="field__label" for="card-tips">Card tips (£)</label>
+            <input class="control" id="card-tips" data-testid="card-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ state.input.cardTips } oninput={ onCardInput } aria-invalid={ state.view.cardError ? 'true' : 'false' } />
+            <p class="field-error" data-testid="amount-error" data-field="card" if={ state.view.cardError }>{ state.view.cardError }</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="cash-tips">Cash tips (£)</label>
+            <input class="control" id="cash-tips" data-testid="cash-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ state.input.cashTips } oninput={ onCashInput } aria-invalid={ state.view.cashError ? 'true' : 'false' } />
+            <p class="field-error" data-testid="amount-error" data-field="cash" if={ state.view.cashError }>{ state.view.cashError }</p>
+          </div>
+          <label class="switch" for="fee-toggle">
+            <input id="fee-toggle" type="checkbox" data-testid="fee-toggle" checked={ state.input.feeEnabled } onchange={ onFeeToggle } />
+            <span class="switch__text"><span class="switch__title">Deduct 2.5% card fee</span><span class="switch__hint">On: the card fee is estimated and taken off the pool. Off: the full card total is shared.</span></span>
+          </label>
+        </div>
+
+        <div class="pool-layout">
+          <aside class="pool-summary" aria-labelledby="pool-summary-title">
+            <p class="eyebrow eyebrow--light">Tonight's numbers</p>
+            <h2 id="pool-summary-title" class="pool-summary__label">Pool to split</h2>
+            <strong class="pool-summary__total" data-testid="pool-total">{ state.view.poolText }</strong>
+            <dl class="pool-summary__meta">
+              <div><dt>Card fee <span>2.5%</span></dt><dd class="money" data-testid="fee-amount">{ state.view.feeText }</dd></div>
+              <div><dt>Total points</dt><dd class="money" data-testid="total-points">{ state.view.totalPointsText }</dd></div>
+              <div><dt>Per point</dt><dd class="money" data-testid="per-point">{ state.view.perPointText }</dd></div>
+              <div><dt>Allocated</dt><dd class="money" data-testid="sum-shares">{ state.view.sumSharesText }</dd></div>
+              <div><dt>Needs fixing</dt><dd class="pool-summary__count" data-testid="invalid-count">待修正 { state.view.invalidRows } 行</dd></div>
+            </dl>
+            <div class="pool-summary__actions">
+              <button type="button" class="btn btn--amber btn--block" data-testid="copy-btn" onclick={ onCopy }>复制分摊表</button>
+              <button type="button" class="btn btn--ghost btn--block" data-testid="reset-btn" onclick={ onReset }>重置示例</button>
+            </div>
+            <p class="pool-summary__status" role="status" aria-live="polite" data-testid="copy-status" data-state={ state.copyFailed ? 'error' : 'ok' }>{ state.copyMessage }</p>
+            <p class="pool-summary__note">Saved on this device under <code>splitpot-night</code>. Shares use the largest-remainder method, so the allocated total always matches the pool.</p>
+          </aside>
+
+          <div class="staff-card">
+            <div class="staff-card__head">
+              <h2>Six on tonight</h2>
+              <p>Names, roles and hours are editable. A row with invalid hours sits out of the split until it is fixed.</p>
+            </div>
+            <table class="staff-table" data-testid="staff-table" aria-label="Staff tip split">
+              <thead>
+                <tr>
+                  <th scope="col">Staff</th>
+                  <th scope="col" class="col-role">Role</th>
+                  <th scope="col" class="col-hours">Hours</th>
+                  <th scope="col" class="col-points num">Points</th>
+                  <th scope="col" class="col-share num">Share</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr each={ row in state.view.rows } class={ row.hoursValid ? "staff-row" : "staff-row is-invalid" } data-staff-id={ row.id } data-testid={ "row-" + row.id }>
+                  <td class="cell-name" data-label="Staff">
+                    <span class="staff-name">{ row.name }</span>
+                    <span class="badge" if={ !row.hoursValid } data-testid="row-badge">待修正</span>
+                  </td>
+                  <td class="cell-role" data-label="Role">
+                    <select class="control" data-staff-id={ row.id } data-testid="role-select" onchange={ onRoleChange } aria-label={ row.name + ' role' }>
+                      <option each={ role in state.roles } value={ role.key } selected={ role.key === row.role }>{ role.label }</option>
+                    </select>
+                  </td>
+                  <td class="cell-hours" data-label="Hours">
+                    <div class="hours-wrap">
+                      <input class="control" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ row.hoursRaw } data-staff-id={ row.id } data-testid="hours-input" oninput={ onHoursInput } aria-label={ row.name + ' hours' } aria-invalid={ row.hoursValid ? 'false' : 'true' } />
+                      <span class="hours-unit" aria-hidden="true">h</span>
+                    </div>
+                    <p class="field-error" if={ !row.hoursValid } data-testid="hour-error" data-staff-id={ row.id }>{ row.hoursError }</p>
+                  </td>
+                  <td class="cell-points num" data-label="Points"><span class="points-value" data-testid="points">{ row.pointsText }</span></td>
+                  <td class="cell-share num" data-label="Share"><span class="money share-value" data-testid="share">{ row.shareText }</span></td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="3">Total allocated</td>
+                  <td class="num"><span class="points-value" data-testid="total-points-foot">{ state.view.totalPointsText }</span></td>
+                  <td class="num"><span class="money share-value" data-testid="sum-shares-foot">{ state.view.sumSharesText }</span></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+
+  <script>
+  import {
+    ROLES, ROLE_KEYS, STORAGE_KEY, buildShareText, createDefaultInput, loadInput, saveInput
+  } from '../lib/splitpot'
+  import { buildView } from '../lib/view'
+  import { copyToClipboard } from '../lib/clipboard'
+
+  function readStored() {
+    let raw = null
+    try {
+      raw = window.localStorage.getItem(STORAGE_KEY)
+    } catch {
+      raw = null
+    }
+    return loadInput(raw)
+  }
+
+  function persist(input) {
+    try {
+      saveInput(window.localStorage, input)
+    } catch {
+      // Storage can be blocked; the splitter keeps working in memory.
+    }
+  }
+
+  export default {
+    state: {
+      roles: ROLES.map(({ key, label }) => ({ key, label })),
+      input: createDefaultInput(),
+      view: buildView(createDefaultInput()),
+      copyMessage: ''
+    },
+    onBeforeMount() {
+      const input = readStored()
+      persist(input)
+      this.state.input = input
+      this.state.view = buildView(input)
+    },
+    onBeforeUnmount() {
+      if (this.copyTimer) clearTimeout(this.copyTimer)
+    },
+    commit(next) {
+      persist(next)
+      if (this.copyTimer) {
+        clearTimeout(this.copyTimer)
+        this.copyTimer = null
+      }
+      this.update({ input: next, view: buildView(next), copyMessage: '', copyFailed: false })
+    },
+    setField(field, value) {
+      this.commit({ ...this.state.input, [field]: value })
+    },
+    setStaff(id, field, value) {
+      const staff = this.state.input.staff.map((member) => (member.id === id ? { ...member, [field]: value } : member))
+      this.commit({ ...this.state.input, staff })
+    },
+    onCardInput(event) { this.setField('cardTips', event.currentTarget.value) },
+    onCashInput(event) { this.setField('cashTips', event.currentTarget.value) },
+    onFeeToggle(event) { this.setField('feeEnabled', event.currentTarget.checked) },
+    onHoursInput(event) {
+      const id = event.currentTarget.getAttribute('data-staff-id')
+      if (id) this.setStaff(id, 'hours', event.currentTarget.value)
+    },
+    onRoleChange(event) {
+      const id = event.currentTarget.getAttribute('data-staff-id')
+      const role = event.currentTarget.value
+      if (id && ROLE_KEYS.includes(role)) this.setStaff(id, 'role', role)
+    },
+    onReset() {
+      const next = createDefaultInput()
+      persist(next)
+      if (this.copyTimer) clearTimeout(this.copyTimer)
+      this.update({ input: next, view: buildView(next), copyMessage: '', copyFailed: false })
+    },
+    async onCopy() {
+      const ok = await copyToClipboard(buildShareText(this.state.view))
+      this.update({ copyMessage: ok ? '已复制分摊表' : '复制失败，请手动选择', copyFailed: !ok })
+      if (this.copyTimer) clearTimeout(this.copyTimer)
+      this.copyTimer = setTimeout(() => { this.update({ copyMessage: '' }) }, 2600)
+    }
+  }
+</script>
+</pool-page>

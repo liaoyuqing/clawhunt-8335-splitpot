@@ -1,0 +1,70 @@
+{
+  "currency": "GBP",
+  "locale": "en-GB",
+  "roles": [
+    {
+      "key": "bartender",
+      "label": "Bartender",
+      "factor": 1
+    },
+    {
+      "key": "server",
+      "label": "Server",
+      "factor": 1
+    },
+    {
+      "key": "kitchen",
+      "label": "Kitchen",
+      "factor": 0.75
+    },
+    {
+      "key": "barback",
+      "label": "Barback",
+      "factor": 0.5
+    },
+    {
+      "key": "host",
+      "label": "Host",
+      "factor": 0.5
+    }
+  ],
+  "staff": [
+    {
+      "id": "nell",
+      "name": "Nell Abara",
+      "role": "bartender",
+      "defaultHours": 6
+    },
+    {
+      "id": "kit",
+      "name": "Kit Sorensen",
+      "role": "server",
+      "defaultHours": 5.5
+    },
+    {
+      "id": "ravi",
+      "name": "Ravi Menon",
+      "role": "server",
+      "defaultHours": 5
+    },
+    {
+      "id": "bea",
+      "name": "Bea Lindqvist",
+      "role": "barback",
+      "defaultHours": 4
+    },
+    {
+      "id": "hugo",
+      "name": "Hugo Traoré",
+      "role": "kitchen",
+      "defaultHours": 5
+    },
+    {
+      "id": "ines",
+      "name": "Ines Duarte",
+      "role": "host",
+      "defaultHours": 3
+    }
+  ],
+  "notes": "All names and hours are fictional sample data written for this task package. The staff order is the tie-break order for largest-remainder allocation."
+}

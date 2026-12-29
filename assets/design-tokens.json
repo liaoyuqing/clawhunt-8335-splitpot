@@ -1,0 +1,42 @@
+{
+  "name": "Splitpot · Midnight & Amber",
+  "version": "1.0.0",
+  "cssVariables": {
+    "--sp-ink": "#14201B",
+    "--sp-ink-2": "#1E3128",
+    "--sp-paper": "#F6F0E4",
+    "--sp-card": "#FCF8EE",
+    "--sp-white": "#FFFFFF",
+    "--sp-amber": "#F2B441",
+    "--sp-amber-deep": "#A96510",
+    "--sp-terracotta": "#C65D3B",
+    "--sp-sage": "#A9BDA5",
+    "--sp-muted": "#5E6B63",
+    "--sp-line": "#D8CFBC",
+    "--sp-danger": "#B3261E",
+    "--sp-focus": "#F2B441",
+    "--sp-radius-sm": "10px",
+    "--sp-radius-md": "18px",
+    "--sp-radius-lg": "28px",
+    "--sp-radius-pill": "999px",
+    "--sp-shadow-card": "0 18px 40px -24px rgba(20, 32, 27, 0.35)",
+    "--sp-shadow-soft": "0 8px 24px -12px rgba(20, 32, 27, 0.25)",
+    "--sp-font-display": "\"Iowan Old Style\", \"Palatino Linotype\", \"Book Antiqua\", Palatino, Georgia, serif",
+    "--sp-font-body": "\"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "--sp-font-mono": "\"SFMono-Regular\", Consolas, \"Liberation Mono\", Menlo, monospace",
+    "--sp-container": "1200px",
+    "--sp-gutter": "24px"
+  },
+  "breakpoints": {
+    "desktop": 1440,
+    "tablet": 1080,
+    "tableStack": 720,
+    "mobile": 390
+  },
+  "usage": {
+    "grid": "Every page section and the footer use .container: width min(1200px, 100% - 48px), centred. Hero, pricing, pool shell and footer share the same left and right edges.",
+    "numerals": "Money uses .money: two decimals, £ prefix, comma thousands separators, tabular numerals, right aligned.",
+    "focus": ":focus-visible shows a 3px amber outline with a 3px offset plus a dark outer ring so it reads on both paper and ink surfaces.",
+    "motion": "Respect prefers-reduced-motion; transitions are short and never required to understand state."
+  }
+}

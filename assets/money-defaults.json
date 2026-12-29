@@ -1,0 +1,25 @@
+{
+  "currency": "GBP",
+  "storageKey": "splitpot-night",
+  "storageVersion": 1,
+  "cardTips": "1200",
+  "cashTips": "300",
+  "feeEnabled": true,
+  "cardFeeRate": 0.025,
+  "hours": {
+    "min": 0,
+    "max": 12,
+    "step": 0.5
+  },
+  "messages": {
+    "hourError": "请输入 0–12 的小时数（0.5 为步进）",
+    "amountError": "请输入不小于 0 的金额",
+    "invalidBadge": "待修正",
+    "invalidCount": "待修正 N 行",
+    "reset": "重置示例",
+    "copy": "复制分摊表",
+    "copyOk": "已复制分摊表",
+    "copyFail": "复制失败，请手动选择"
+  },
+  "notes": "Money is stored as integer pence; points use 1/200 point units. Fee = round-half-up(card pence × 2.5%). Pool = cash + card − fee (fee switch on) or cash + card (switch off)."
+}

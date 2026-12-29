@@ -1,0 +1,38 @@
+<app>
+  <div class="app-shell">
+    <a class="skip-link" href="#main" onclick={ onSkip }>Skip to content</a>
+    <site-header route={ state.route } />
+    <main id="main" tabindex="-1">
+      <landing-page if={ state.route === 'home' } />
+      <pool-page if={ state.route === 'pool' } />
+    </main>
+    <site-footer />
+  </div>
+
+
+  <script>
+  import { parseRoute } from './lib/routing'
+
+  export default {
+    state: { route: parseRoute(window.location.hash) },
+    onMounted() {
+      this.onHashChange = () => {
+        this.update({ route: parseRoute(window.location.hash) })
+        window.scrollTo(0, 0)
+      }
+      window.addEventListener('hashchange', this.onHashChange)
+    },
+    onBeforeUnmount() {
+      window.removeEventListener('hashchange', this.onHashChange)
+    },
+    onSkip(event) {
+      event.preventDefault()
+      const main = document.getElementById('main')
+      if (main) {
+        main.focus()
+        main.scrollIntoView()
+      }
+    }
+  }
+</script>
+</app>

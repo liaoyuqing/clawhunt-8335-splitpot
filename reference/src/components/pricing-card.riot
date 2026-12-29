@@ -1,0 +1,14 @@
+<pricing-card>
+  <article class={ "tier-card" + (props.tier.featured ? " tier-card--featured" : "") } data-testid={ "tier-" + props.tier.key } data-tier={ props.tier.key } data-featured={ props.tier.featured ? "true" : "false" }>
+    <div class="tier-card__top">
+      <h3 class="tier-card__name">{ props.tier.name }</h3>
+      <span class="tier-card__badge" if={ props.tier.featured }>Most popular</span>
+    </div>
+    <p class="tier-card__blurb">{ props.tier.blurb }</p>
+    <p class="tier-card__price"><strong data-testid="tier-price">{ props.tier.price }</strong><span>{ props.tier.cadence }</span></p>
+    <ul class="tier-card__list">
+      <li each={ item in props.tier.items }><span class="tick" aria-hidden="true">✓</span><span>{ item }</span></li>
+    </ul>
+    <a class={ "btn tier-card__cta " + (props.tier.featured ? "btn--amber" : "btn--outline") } href="#/pool">{ props.tier.cta }</a>
+  </article>
+</pricing-card>

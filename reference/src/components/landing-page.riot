@@ -1,0 +1,205 @@
+<landing-page>
+  <div class="home" data-testid="landing-page">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner" data-grid="hero">
+        <div class="hero__copy">
+          <p class="eyebrow eyebrow--light">Nightly tip splitting for independents</p>
+          <h1 id="hero-title" class="hero__title">Tips tonight. <em class="hero__accent">Fair</em> shares by closing time.</h1>
+          <p class="hero__lede">Splitpot turns card and cash tips into one clean, auditable split for pubs and cafés. Hours, roles, the card fee — worked out to the penny, then copied to your team in one tap.</p>
+          <div class="hero__actions">
+            <a class="btn btn--amber btn--large" href="#/pool" data-testid="hero-primary">Split tonight's tips</a>
+            <button type="button" class="btn btn--ghost btn--large" data-scroll="pricing" onclick={ scrollTo }>See pricing</button>
+          </div>
+          <ul class="hero__trust" aria-label="What Splitpot does not need">
+            <li>No card-reader connection</li>
+            <li>Works offline in your browser</li>
+            <li>Free Solo plan</li>
+          </ul>
+        </div>
+        <aside class="ticket" aria-label="Example night split for The Salty Finch">
+          <div class="ticket__top">
+            <div>
+              <p class="ticket__eyebrow">The Salty Finch · Sunday close</p>
+              <p class="ticket__title">Tonight's split</p>
+            </div>
+            <span class="ticket__pill">Pool <strong data-testid="hero-pool">{ state.preview.poolText }</strong></span>
+          </div>
+          <ul class="ticket__rows">
+            <li each={ row in state.preview.rows } class="ticket__row">
+              <span class="ticket__name">{ row.name }<em>{ row.roleLabel } · { row.hoursText }</em></span>
+              <span class="money ticket__amount">{ row.shareText }</span>
+            </li>
+          </ul>
+          <div class="ticket__foot">
+            <span>{ state.preview.totalPointsText } points · { state.preview.perPointText } per point</span>
+            <span class="ticket__stamp">Paid to the penny</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="proof-strip" aria-label="Venues that close the night with Splitpot">
+      <div class="container proof-strip__inner" data-grid="proof">
+        <span class="proof-strip__label">Closing-time regulars</span>
+        <span class="proof-strip__venue">The Salty Finch</span>
+        <span class="proof-strip__venue">Marrow Lane Café</span>
+        <span class="proof-strip__venue">Two Tides Bar</span>
+      </div>
+    </section>
+
+    <section class="section values" id="why" aria-labelledby="why-title">
+      <div class="container" data-grid="why">
+        <div class="section-head">
+          <p class="eyebrow">Why owners keep it open</p>
+          <h2 id="why-title">Three small promises. One fairer close.</h2>
+          <p class="section-head__lede">No new hardware, no banking login, no spreadsheet archaeology at midnight. Just the maths a good shift lead already does in their head — written down properly.</p>
+        </div>
+        <div class="value-grid">
+          <article each={ value in state.values } class="value-card">
+            <p class="value-card__num" aria-hidden="true">{ value.num }</p>
+            <h3>{ value.title }</h3>
+            <p>{ value.body }</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pricing" id="pricing" aria-labelledby="pricing-title">
+      <div class="container" data-grid="pricing">
+        <div class="section-head section-head--center">
+          <p class="eyebrow">Simple pricing</p>
+          <h2 id="pricing-title">Start free. Pay when the whole team is in.</h2>
+          <p class="section-head__lede">Every plan includes the full split engine. Upgrade only when you need saved presets, unlimited staff or more rooms.</p>
+        </div>
+        <div class="pricing-grid" data-testid="pricing-grid">
+          <pricing-card each={ tier in state.tiers } tier={ tier } />
+        </div>
+        <p class="pricing__note">Prices in GBP. Solo is free for one venue, one device. Cancel or change plans whenever you need to.</p>
+      </div>
+    </section>
+
+    <section class="section stories" id="stories" aria-labelledby="stories-title">
+      <div class="container" data-grid="stories">
+        <div class="section-head">
+          <p class="eyebrow">Notes from the pass</p>
+          <h2 id="stories-title">What changed at the end of the night.</h2>
+        </div>
+        <div class="story-grid">
+          <testimonial-card each={ item in state.testimonials } item={ item } />
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="container faq__layout" data-grid="faq">
+        <div class="faq__intro">
+          <p class="eyebrow">Questions, answered</p>
+          <h2 id="faq-title">The bits owners ask before the first split.</h2>
+          <p class="section-head__lede">Short answers only. If yours is not here, the splitter page shows exactly how each number is built.</p>
+        </div>
+        <div class="faq__list">
+          <faq-item each={ item in state.faqs } item={ item } />
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="container cta-band__inner" data-grid="cta">
+        <div>
+          <p class="eyebrow eyebrow--light">Ready when the till is</p>
+          <h2 id="cta-title">Last orders? <span class="cta-band__accent">Split first.</span></h2>
+          <p class="cta-band__lede">Open the splitter, enter tonight's card and cash tips, and copy the finished table before the doors are locked.</p>
+        </div>
+        <a class="btn btn--amber btn--large" href="#/pool" data-testid="cta-band-button">Open the splitter</a>
+      </div>
+    </section>
+  </div>
+
+
+  <script>
+  import { createDefaultInput } from '../lib/splitpot'
+  import { buildView } from '../lib/view'
+
+  export default {
+    state: {
+      preview: buildView(createDefaultInput()),
+      values: [
+        {
+          num: '01',
+          title: 'Fair by the half-hour',
+          body: 'Every role carries a clear point factor. Hours × factor gives points, and the pool follows the points — not who shouted loudest at close.'
+        },
+        {
+          num: '02',
+          title: 'To the penny, every time',
+          body: 'Shares are floored to the penny, then leftover pennies go to the largest remainders. The total lands on the pool — never a penny over or short.'
+        },
+        {
+          num: '03',
+          title: 'Sorted before last orders',
+          body: 'Edit hours, flip the 2.5% card fee, then copy the finished split into the staff group chat. No logins and no reader integration.'
+        }
+      ],
+      tiers: [
+        {
+          key: 'solo', name: 'Solo', price: '£0', cadence: 'forever', featured: false,
+          blurb: 'For a single room testing the water.',
+          items: ['One venue, one device', 'Up to 8 staff per night', 'Largest-remainder split', 'Copy the finished table'],
+          cta: 'Start free'
+        },
+        {
+          key: 'venue', name: 'Venue', price: '£19', cadence: 'per venue / month', featured: true,
+          blurb: 'For a busy bar that splits every night.',
+          items: ['Unlimited staff and roles', '2.5% card fee switch', 'Saved night settings', 'Reset and re-run in one tap'],
+          cta: 'Start with Venue'
+        },
+        {
+          key: 'group', name: 'Group', price: '£49', cadence: 'per group / month', featured: false,
+          blurb: 'For owners with a few rooms and one spreadsheet habit.',
+          items: ['Up to six venues', 'Shared role presets', 'Monthly summary by email', 'Priority human support'],
+          cta: 'Choose Group'
+        }
+      ],
+      testimonials: [
+        {
+          initials: 'PS', name: 'Priya Shah', role: 'Owner', venue: 'The Salty Finch', dark: false,
+          quote: 'We used to argue over a calculator at midnight. Now I copy the split into the group chat before the glasses are even in the washer.'
+        },
+        {
+          initials: 'TF', name: 'Tomás Ferreira', role: 'General Manager', venue: 'Marrow Lane Café', dark: true,
+          quote: 'The card fee switch matters. Our team sees exactly what came off the card machine and exactly what lands in the pool.'
+        },
+        {
+          initials: 'EW', name: 'Elena Whitcombe', role: 'Owner', venue: 'Two Tides Bar', dark: false,
+          quote: 'It adds up to the penny every single time. That sounds small until you have spent a Sunday fixing a spreadsheet that did not.'
+        }
+      ],
+      faqs: [
+        {
+          question: 'Do we need to connect our card machine?',
+          answer: 'No. Splitpot never touches your reader or bank account. You type the card and cash totals in at close; the 2.5% fee switch is only an arithmetic estimate.'
+        },
+        {
+          question: 'How does Splitpot divide the money?',
+          answer: 'Each person earns points for hours worked × their role factor: Bartender 1, Server 1, Kitchen 0.75, Barback 0.5, Host 0.5. Shares are rounded down to the penny, then leftover pennies go to the largest remainders, with ties broken by points and then list order.'
+        },
+        {
+          question: 'Is the free Solo plan really free?',
+          answer: 'Yes. One venue, one device, up to eight staff and the full split engine. Venue adds unlimited staff, the fee switch and saved night settings; Group covers up to six venues.'
+        },
+        {
+          question: 'Where does our data go?',
+          answer: 'Nowhere. Everything you type stays in this browser under the local storage key splitpot-night. Reset restores the sample night at any time.'
+        }
+      ]
+    },
+    scrollTo(event) {
+      const target = event.currentTarget.getAttribute('data-scroll')
+      const node = target ? document.getElementById(target) : null
+      if (!node) return
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      node.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+    }
+  }
+</script>
+</landing-page>
